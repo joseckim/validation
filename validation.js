@@ -1,7 +1,7 @@
 
 const USERNAME_REGEX = /^(?=.*[a-z])(?=.*[0-9]).{6,15}$/;
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
-const PHONE_FORMAT_REGEX = /^\(?[0-9]+(?:[\s()-]*[0-9]+)*\)?$/;
+const PHONE_FORMAT_REGEX = /^(?:\([0-9]+\)|[0-9]+)(?:[\s-]+[0-9]+)*$/;
 const PHONE_DIGITS_REGEX = /^[0-9]{6,10}$/;
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}$/;
 
@@ -26,19 +26,23 @@ let confirmPasswordValidation = false;
 let countryValidation = false;
 
 
-const validation = (e, validation, element) => {
+const validation = (validationResult, element, message) => {
     
     const informationElement = document.querySelector(`#${element.id}-error`);
  
-    if (validation) {
+    if (validationResult) {
         element.classList.add("correct");
         element.classList.remove("incorrect");
+        element.setAttribute("aria-invalid", "false");
         informationElement.classList.remove("show-information");
+        informationElement.textContent = "Correcto";
     
     } else {
         element.classList.add("incorrect");
         element.classList.remove("correct");
+        element.setAttribute("aria-invalid", "true");
         informationElement.classList.add("show-information");
+        informationElement.textContent = message;
     }
 };
 
@@ -60,13 +64,13 @@ const checkForm = () => {
 
 usernameInput.addEventListener("input", e => {
     usernameValidation = USERNAME_REGEX.test(e.target.value);
-    validation(e, usernameValidation, usernameInput);
+    validation(usernameValidation, usernameInput, "Usa 6-15 caracteres, una minuscula y un numero.");
     checkForm();
 });
 
 emailInput.addEventListener("input", e => {
     emailValidation = EMAIL_REGEX.test(e.target.value);
-    validation(e, emailValidation, emailInput);
+    validation(emailValidation, emailInput, "Escribe un correo valido.");
     checkForm();
 });
 
@@ -75,9 +79,16 @@ countrySelect.addEventListener("change", e => {
         countryValidation = true;
         countrySelect.classList.add("correct");
         countrySelect.classList.remove("incorrect");
+        countrySelect.setAttribute("aria-invalid", "false");
+        document.querySelector("#country-error").classList.remove("show-information");
+        document.querySelector("#country-error").textContent = "";
     } else {
         countryValidation = false;
+        countrySelect.classList.add("incorrect");
         countrySelect.classList.remove("correct");
+        countrySelect.setAttribute("aria-invalid", "true");
+        document.querySelector("#country-error").textContent = "Selecciona un pais.";
+        document.querySelector("#country-error").classList.add("show-information");
     }
     checkForm();
 });
@@ -86,21 +97,21 @@ phoneInput.addEventListener("input", e => {
     const phoneValue = e.target.value.trim();
     const phoneDigits = phoneValue.replace(/[\s()\-]/g, "");
     phoneValidation = PHONE_FORMAT_REGEX.test(phoneValue) && PHONE_DIGITS_REGEX.test(phoneDigits);
-    validation(e, phoneValidation, phoneInput);
+    validation(phoneValidation, phoneInput, "Usa entre 6 y 10 digitos.");
     checkForm();
 });
 
 passwordInput.addEventListener("input", e => {
     passwordValidation = PASSWORD_REGEX.test(e.target.value);
-    validation(e, passwordValidation, passwordInput);
+    validation(passwordValidation, passwordInput, "Usa 8-20 caracteres, una mayuscula, una minuscula y un numero.");
     confirmPasswordValidation = confirmPasswordInput.value === passwordInput.value && passwordValidation;
-    validation(e, confirmPasswordValidation, confirmPasswordInput);
+    validation(confirmPasswordValidation, confirmPasswordInput, "Las contrasenas deben coincidir.");
     checkForm();
 });
 
 confirmPasswordInput.addEventListener("input", e => {
     confirmPasswordValidation = e.target.value === passwordInput.value && passwordValidation;
-    validation(e, confirmPasswordValidation, confirmPasswordInput);
+    validation(confirmPasswordValidation, confirmPasswordInput, "Las contrasenas deben coincidir.");
     checkForm();
 });
 

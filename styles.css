@@ -1,0 +1,100 @@
+body {
+	background-color: #f2f2f2;
+	font-family: Arial, sans-serif;
+	margin: 0;
+	padding: 30px;
+}
+
+form {
+	background-color: white;
+	border: 1px solid #cccccc;
+	border-radius: 8px;
+	margin: 0 auto;
+	max-width: 500px;
+	padding: 25px;
+}
+
+h1 {
+	color: #333333;
+	text-align: center;
+}
+
+form > div,
+form > label {
+	display: block;
+	margin-bottom: 16px;
+}
+
+label {
+	color: #333333;
+	font-weight: bold;
+}
+
+input:not([type="checkbox"]),
+select,
+button {
+	border: 1px solid #aaaaaa;
+	border-radius: 4px;
+	box-sizing: border-box;
+	font-size: 15px;
+	margin-top: 6px;
+	padding: 10px;
+	width: 100%;
+}
+
+input[type="checkbox"] {
+	margin-right: 6px;
+}
+
+input.correct,
+select.correct {
+	border: 2px solid #2e8b57;
+}
+
+input.incorrect,
+select.incorrect {
+	border: 2px solid #cc3333;
+}
+
+small {
+	color: #777777;
+	display: block;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+small.show-information {
+	color: #cc3333;
+}
+
+button {
+	background-color: #357edd;
+	color: white;
+	cursor: pointer;
+	font-weight: bold;
+}
+
+button:disabled {
+	background-color: #aaaaaa;
+	cursor: not-allowed;
+}
+
+#form-message {
+	color: #2e8b57;
+	font-weight: bold;
+	text-align: center;
+}
+
+footer {
+	margin: 20px auto 0;
+	max-width: 500px;
+	text-align: center;
+}
+
+footer p {
+	margin: 0 0 5px;
+}
+
+footer a {
+	color: #357edd;
+}
