@@ -16,6 +16,7 @@ const showPasswordsInput = document.querySelector("#show-passwords");
 const form = document.querySelector("#form-title");
 const submitBtn = document.querySelector("#submit-btn");
 const formMessage = document.querySelector("#form-message");
+const countryError = document.querySelector("#country-error");
 
 
 let usernameValidation = false;
@@ -80,15 +81,15 @@ countrySelect.addEventListener("change", e => {
         countrySelect.classList.add("correct");
         countrySelect.classList.remove("incorrect");
         countrySelect.setAttribute("aria-invalid", "false");
-        document.querySelector("#country-error").classList.remove("show-information");
-        document.querySelector("#country-error").textContent = "";
+        countryError.classList.remove("show-information");
+        countryError.textContent = "";
     } else {
         countryValidation = false;
         countrySelect.classList.add("incorrect");
         countrySelect.classList.remove("correct");
         countrySelect.setAttribute("aria-invalid", "true");
-        document.querySelector("#country-error").textContent = "Selecciona un pais. Ejemplo: España";
-        document.querySelector("#country-error").classList.add("show-information");
+        countryError.textContent = "Selecciona un pais. Ejemplo: España";
+        countryError.classList.add("show-information");
     }
     checkForm();
 });
@@ -124,15 +125,6 @@ showPasswordsInput.addEventListener("change", e => {
 
 form.addEventListener("submit", e => {
     e.preventDefault();
-    //se crea un objeto con los datos del usuario
-    const user = {
-        username: usernameInput.value,
-        email: emailInput.value,
-        country: countrySelect.value,
-        phone: phoneInput.value,
-        password: passwordInput.value
-    };
-
     formMessage.textContent = "Usuario registrado correctamente";
     alert("Usuario registrado correctamente");
 });
