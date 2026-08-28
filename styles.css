@@ -57,14 +57,15 @@ select.incorrect {
 }
 
 small {
-	color: #777777;
-	display: block;
+	color: #cc3333;
+	display: none;
 	font-size: 12px;
 	margin-top: 4px;
 }
 
 small.show-information {
 	color: #cc3333;
+	display: block;
 }
 
 button {

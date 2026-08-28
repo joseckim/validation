@@ -64,13 +64,13 @@ const checkForm = () => {
 
 usernameInput.addEventListener("input", e => {
     usernameValidation = USERNAME_REGEX.test(e.target.value);
-    validation(usernameValidation, usernameInput, "Usa 6-15 caracteres, una minuscula y un numero.");
+    validation(usernameValidation, usernameInput, "Usa 6-15 caracteres, una minuscula y un numero. Ejemplo: usuario1");
     checkForm();
 });
 
 emailInput.addEventListener("input", e => {
     emailValidation = EMAIL_REGEX.test(e.target.value);
-    validation(emailValidation, emailInput, "Escribe un correo valido.");
+    validation(emailValidation, emailInput, "Escribe un correo valido. Ejemplo: usuario@correo.com");
     checkForm();
 });
 
@@ -87,7 +87,7 @@ countrySelect.addEventListener("change", e => {
         countrySelect.classList.add("incorrect");
         countrySelect.classList.remove("correct");
         countrySelect.setAttribute("aria-invalid", "true");
-        document.querySelector("#country-error").textContent = "Selecciona un pais.";
+        document.querySelector("#country-error").textContent = "Selecciona un pais. Ejemplo: España";
         document.querySelector("#country-error").classList.add("show-information");
     }
     checkForm();
@@ -97,21 +97,21 @@ phoneInput.addEventListener("input", e => {
     const phoneValue = e.target.value.trim();
     const phoneDigits = phoneValue.replace(/[\s()\-]/g, "");
     phoneValidation = PHONE_FORMAT_REGEX.test(phoneValue) && PHONE_DIGITS_REGEX.test(phoneDigits);
-    validation(phoneValidation, phoneInput, "Usa entre 6 y 10 digitos.");
+    validation(phoneValidation, phoneInput, "Usa entre 6 y 10 digitos. Ejemplo: 612 345 678");
     checkForm();
 });
 
 passwordInput.addEventListener("input", e => {
     passwordValidation = PASSWORD_REGEX.test(e.target.value);
-    validation(passwordValidation, passwordInput, "Usa 8-20 caracteres, una mayuscula, una minuscula y un numero.");
+    validation(passwordValidation, passwordInput, "Usa 8-20 caracteres, una mayuscula, una minuscula y un numero. Ejemplo: Clave123");
     confirmPasswordValidation = confirmPasswordInput.value === passwordInput.value && passwordValidation;
-    validation(confirmPasswordValidation, confirmPasswordInput, "Las contrasenas deben coincidir.");
+    validation(confirmPasswordValidation, confirmPasswordInput, "Las contrasenas deben coincidir. Ejemplo: escribe la misma contraseña");
     checkForm();
 });
 
 confirmPasswordInput.addEventListener("input", e => {
     confirmPasswordValidation = e.target.value === passwordInput.value && passwordValidation;
-    validation(confirmPasswordValidation, confirmPasswordInput, "Las contrasenas deben coincidir.");
+    validation(confirmPasswordValidation, confirmPasswordInput, "Las contrasenas deben coincidir. Ejemplo: escribe la misma contraseña");
     checkForm();
 });
 
