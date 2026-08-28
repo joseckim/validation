@@ -1,7 +1,8 @@
 
 const USERNAME_REGEX = /^(?=.*[a-z])(?=.*[0-9]).{6,15}$/;
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
-const PHONE_REGEX = /^[0-9]{6,10}$/;
+const PHONE_FORMAT_REGEX = /^\(?[0-9]+(?:[\s()-]*[0-9]+)*\)?$/;
+const PHONE_DIGITS_REGEX = /^[0-9]{6,10}$/;
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}$/;
 
 
@@ -10,19 +11,23 @@ const usernameInput = document.querySelector("#name");
 const emailInput = document.querySelector("#email");
 const phoneInput = document.querySelector("#phone");
 const passwordInput = document.querySelector("#password");
+const confirmPasswordInput = document.querySelector("#confirm-password");
+const showPasswordsInput = document.querySelector("#show-passwords");
 const form = document.querySelector("#form-title");
 const submitBtn = document.querySelector("#submit-btn");
+const formMessage = document.querySelector("#form-message");
 
 
 let usernameValidation = false;
 let emailValidation = false;
 let phoneValidation = false;
 let passwordValidation = false;
+let confirmPasswordValidation = false;
 let countryValidation = false;
 
 
 const validation = (e, validation, element) => {
-    //se obtiene el elemento que contiene el mensaje de error
+    
     const informationElement = document.querySelector(`#${element.id}-error`);
  
     if (validation) {
@@ -40,7 +45,7 @@ const validation = (e, validation, element) => {
 
 const checkForm = () => {
     
-    if (usernameValidation && emailValidation && phoneValidation && passwordValidation && countryValidation) {
+    if (usernameValidation && emailValidation && phoneValidation && passwordValidation && confirmPasswordValidation && countryValidation) {
         submitBtn.disabled = false;
     } else {
         submitBtn.disabled = true;
@@ -78,7 +83,9 @@ countrySelect.addEventListener("change", e => {
 });
 
 phoneInput.addEventListener("input", e => {
-    phoneValidation = PHONE_REGEX.test(e.target.value.replace(/\D/g, ""));
+    const phoneValue = e.target.value.trim();
+    const phoneDigits = phoneValue.replace(/[\s()\-]/g, "");
+    phoneValidation = PHONE_FORMAT_REGEX.test(phoneValue) && PHONE_DIGITS_REGEX.test(phoneDigits);
     validation(e, phoneValidation, phoneInput);
     checkForm();
 });
@@ -86,7 +93,21 @@ phoneInput.addEventListener("input", e => {
 passwordInput.addEventListener("input", e => {
     passwordValidation = PASSWORD_REGEX.test(e.target.value);
     validation(e, passwordValidation, passwordInput);
+    confirmPasswordValidation = confirmPasswordInput.value === passwordInput.value && passwordValidation;
+    validation(e, confirmPasswordValidation, confirmPasswordInput);
     checkForm();
+});
+
+confirmPasswordInput.addEventListener("input", e => {
+    confirmPasswordValidation = e.target.value === passwordInput.value && passwordValidation;
+    validation(e, confirmPasswordValidation, confirmPasswordInput);
+    checkForm();
+});
+
+showPasswordsInput.addEventListener("change", e => {
+    const inputType = e.target.checked ? "text" : "password";
+    passwordInput.type = inputType;
+    confirmPasswordInput.type = inputType;
 });
 
 
@@ -101,6 +122,6 @@ form.addEventListener("submit", e => {
         password: passwordInput.value
     };
 
-    console.log(user);
-    alert ("Usuario registrado exitosamente");
+    formMessage.textContent = "Usuario registrado correctamente";
+    alert("Usuario registrado correctamente");
 });
