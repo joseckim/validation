@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="600" viewBox="0 0 500 600">
+  <rect width="500" height="600" fill="#eeeeee"/>
+  <rect x="100" y="40" width="300" height="500" fill="white" stroke="black"/>
+  <text x="250" y="75" text-anchor="middle" font-family="Arial" font-size="20">Formulario</text>
+  <text x="130" y="115" font-family="Arial" font-size="14">Usuario</text>
+  <line x1="130" y1="125" x2="370" y2="125" stroke="black"/>
+  <text x="130" y="160" font-family="Arial" font-size="14">Correo</text>
+  <line x1="130" y1="170" x2="370" y2="170" stroke="black"/>
+  <text x="130" y="205" font-family="Arial" font-size="14">Pais</text>
+  <line x1="130" y1="215" x2="370" y2="215" stroke="black"/>
+  <text x="130" y="250" font-family="Arial" font-size="14">Telefono</text>
+  <line x1="130" y1="260" x2="370" y2="260" stroke="black"/>
+  <text x="130" y="295" font-family="Arial" font-size="14">Contrasena</text>
+  <line x1="130" y1="305" x2="370" y2="305" stroke="black"/>
+  <text x="130" y="340" font-family="Arial" font-size="14">Repetir contrasena</text>
+  <line x1="130" y1="350" x2="370" y2="350" stroke="black"/>
+  <rect x="130" y="385" width="15" height="15" fill="white" stroke="black"/>
+  <text x="155" y="398" font-family="Arial" font-size="14">Mostrar contrasena</text>
+  <rect x="195" y="450" width="110" height="35" fill="#dddddd" stroke="black"/>
+  <text x="250" y="473" text-anchor="middle" font-family="Arial" font-size="14">Enviar</text>
+</svg>
