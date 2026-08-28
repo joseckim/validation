@@ -1,13 +1,27 @@
+:root {
+	--vinotinto: #7f1d3a;
+	--vinotinto-claro: #a83259;
+	--azul-oscuro: #101827;
+	--azul-fondo: #17243a;
+	--blanco: #f8fafc;
+	--gris: #b7c0ce;
+}
+
+* {
+	box-sizing: border-box;
+}
+
 body {
-	background-color: #f2f2f2;
+	background-color: var(--azul-fondo);
+	color: var(--blanco);
 	font-family: Arial, sans-serif;
 	margin: 0;
-	padding: 30px;
+	padding: 30px 16px;
 }
 
 form {
-	background-color: white;
-	border: 1px solid #cccccc;
+	background-color: var(--azul-oscuro);
+	border: 2px solid var(--vinotinto);
 	border-radius: 8px;
 	margin: 0 auto;
 	max-width: 500px;
@@ -15,7 +29,9 @@ form {
 }
 
 h1 {
-	color: #333333;
+	color: var(--vinotinto-claro);
+	font-size: 28px;
+	margin-top: 0;
 	text-align: center;
 }
 
@@ -26,14 +42,14 @@ form > label {
 }
 
 label {
-	color: #333333;
+	color: var(--blanco);
 	font-weight: bold;
 }
 
 input:not([type="checkbox"]),
 select,
 button {
-	border: 1px solid #aaaaaa;
+	border: 1px solid #536174;
 	border-radius: 4px;
 	box-sizing: border-box;
 	font-size: 15px;
@@ -42,51 +58,72 @@ button {
 	width: 100%;
 }
 
+input:not([type="checkbox"]),
+select {
+	background-color: #25334b;
+	color: var(--blanco);
+}
+
+input:focus,
+select:focus {
+	border-color: var(--vinotinto-claro);
+	outline: 2px solid #334e78;
+}
+
 input[type="checkbox"] {
+	accent-color: var(--vinotinto);
 	margin-right: 6px;
 }
 
 input.correct,
 select.correct {
-	border: 2px solid #2e8b57;
+	border: 2px solid #3b9b72;
 }
 
 input.incorrect,
 select.incorrect {
-	border: 2px solid #cc3333;
+	border: 2px solid #d34b65;
 }
 
 small {
-	color: #cc3333;
+	color: var(--gris);
 	display: none;
 	font-size: 12px;
 	margin-top: 4px;
 }
 
 small.show-information {
-	color: #cc3333;
+	color: #ff8095;
 	display: block;
 }
 
 button {
-	background-color: #357edd;
-	color: white;
+	background-color: var(--vinotinto);
+	border-color: var(--vinotinto-claro);
+	color: var(--blanco);
 	cursor: pointer;
 	font-weight: bold;
 }
 
+button:hover:not(:disabled) {
+	background-color: var(--vinotinto-claro);
+}
+
 button:disabled {
-	background-color: #aaaaaa;
+	background-color: #3a4352;
+	border-color: #3a4352;
+	color: #aeb7c4;
 	cursor: not-allowed;
 }
 
 #form-message {
-	color: #2e8b57;
+	color: #63c497;
 	font-weight: bold;
 	text-align: center;
 }
 
 footer {
+	color: var(--gris);
 	margin: 20px auto 0;
 	max-width: 500px;
 	text-align: center;
@@ -97,5 +134,15 @@ footer p {
 }
 
 footer a {
-	color: #357edd;
+	color: #6ea8ff;
+}
+
+@media (max-width: 500px) {
+	body {
+	padding: 18px 10px;
+	}
+
+	form {
+	padding: 20px 16px;
+	}
 }
